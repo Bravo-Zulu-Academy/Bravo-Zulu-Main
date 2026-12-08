@@ -1,0 +1,30 @@
+{
+  "name": "Kea Flight School",
+  "short_name": "Kea Flight",
+  "description": "A ground school for young pilots: three flight plans of nine lessons, hands-on activities, check rides, badges and a logbook.",
+  "lang": "en-NZ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#EDF2F3",
+  "theme_color": "#EDF2F3",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
