@@ -2,7 +2,7 @@
    The app's own files come from the network first, so updates arrive straight away,
    and from this cache when the device is offline. Fonts are kept too.
    Progress is not handled here: the cloud logbook (Firebase) syncs it by itself. */
-const VERSION = "kea-app-58b7da3be93e";
+const VERSION = "kea-app-1c353e980357";
 const FONTS = "kea-fonts";
 const CORE = ["./", "index.html", "cloud.js", "config.js", "manifest.webmanifest",
   "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/favicon-48.png"];
