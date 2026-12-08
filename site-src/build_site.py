@@ -286,8 +286,8 @@ index = f'''<!doctype html>
 <body>
 {body_markup}
 {gate_html}
-<script src="config.js"></script>
-<script src="cloud.js" defer onerror="keaCloudFailed()"></script>
+<script src="config.js?v=__CFGV__"></script>
+<script src="cloud.js?v=__CLOUDV__" defer onerror="keaCloudFailed()"></script>
 <script>
 {js}</script>
 {sw_js}
@@ -303,8 +303,6 @@ for p in OUT.iterdir():
     shutil.rmtree(p) if p.is_dir() else p.unlink()
 if not (OUT / "icons").exists():
     shutil.copytree(ROOT / "site" / "icons", OUT / "icons")
-(OUT / "index.html").write_text(index)
-
 cfg_file = HERE / "firebase-config.json"
 cfg = json.loads(cfg_file.read_text()) if cfg_file.exists() else {"apiKey": "PASTE-FROM-FIREBASE"}
 if FAKE:
@@ -323,6 +321,8 @@ if FAKE:
     bundle += ["--alias:firebase/app=" + str(fake / "app.js"), "--alias:firebase/auth=" + str(fake / "auth.js"),
                "--alias:firebase/firestore=" + str(fake / "firestore.js")]
 subprocess.run(bundle, check=True, cwd=HERE / "cloud")
+short = lambda name: hashlib.sha256((OUT / name).read_bytes()).hexdigest()[:10]
+(OUT / "index.html").write_text(index.replace("__CFGV__", short("config.js")).replace("__CLOUDV__", short("cloud.js")))
 
 manifest = {
     "name": "Kea Flight School",

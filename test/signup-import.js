@@ -1,0 +1,32 @@
+// A new family creates its login from the transfer link: Angus's progress lands in the new cloud logbook.
+const { chromium } = require("playwright");
+const { spawn } = require("child_process");
+const fs = require("fs");
+const useFonts = require("./fonts");
+const PORT = 8768, BASE = `http://localhost:${PORT}/`;
+const ANGUS = JSON.parse(fs.readFileSync(__dirname + "/angus.json", "utf8"));
+const b64 = s => Buffer.from(s, "utf8").toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  const server = spawn("node", [__dirname + "/fakefb/server.js", __dirname + "/../site-test", String(PORT)], { stdio: "ignore" });
+  await sleep(500);
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } });
+  await useFonts(ctx);
+  const page = await ctx.newPage();
+  const errors = []; page.on("pageerror", e => errors.push(e.message));
+  await page.goto(BASE + "?import=" + b64(JSON.stringify({ pilots: { angus: ANGUS } })));
+  await page.waitForSelector("#gateForm:not([hidden])");
+  await page.click("#gateSwap");
+  await page.fill("#gateEmail", "ben@example.com"); await page.fill("#gatePass", "kea-pilot-2026"); await page.fill("#gateConfirm", "kea-pilot-2026");
+  await page.click("#gateAdult"); await page.click("#gateGo");
+  await page.waitForFunction(() => document.getElementById("gate").hidden, null, { timeout: 8000 });
+  await page.waitForTimeout(1800);
+  const doc = (await (await fetch(BASE + "__dump")).json())["families/uid-benexamplecom/pilots/angus"];
+  const stats = await page.evaluate(() => (document.querySelector(".lic-stats") || {}).textContent || "");
+  const welcome = await page.evaluate(() => !document.getElementById("sheet").hidden);
+  console.log(doc && Object.keys(doc.lessons).length === 11 && doc.log.length === 20 ? "PASS" : "FAIL", "Angus imported into the new family's cloud logbook |", stats.replace(/\s+/g, " ").trim());
+  console.log(!welcome ? "PASS" : "FAIL", "no welcome sheet over the import");
+  console.log(!errors.length ? "PASS" : "FAIL", "no page errors", errors.slice(0, 2).join(" | "));
+  await browser.close(); server.kill();
+})();

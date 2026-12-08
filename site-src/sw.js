@@ -30,8 +30,12 @@ self.addEventListener("fetch", event => {
   const url = new URL(req.url);
 
   if (url.origin === self.location.origin) {
-    const net = fetch(req).then(res => {
-      if (res.ok && !url.search) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
+    /* Always ask the server whether a file has changed (GitHub Pages lets browsers keep files for
+       10 minutes), so an update shows up on the next open. A page opened from a transfer link
+       (?import=...) is not kept. */
+    const fresh = req.mode === "navigate" ? fetch(req.url, { cache: "no-cache", credentials: "same-origin" }) : fetch(req, { cache: "no-cache" });
+    const net = fresh.then(res => {
+      if (res.ok && !(req.mode === "navigate" && url.search)) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
       return res;
     });
     net.catch(() => {});
