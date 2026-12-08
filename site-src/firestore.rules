@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Kea Flight School: each family login can read, change and delete only its own pilots.
+    match /families/{familyId}/pilots/{pilotId} {
+      allow read, delete: if request.auth != null && request.auth.uid == familyId;
+      allow create, update: if request.auth != null && request.auth.uid == familyId
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.log.size() <= 400;
+    }
+  }
+}
