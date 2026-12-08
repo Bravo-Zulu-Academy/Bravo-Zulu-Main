@@ -352,6 +352,10 @@ for name in ("firestore.rules", "README.md"):
     if (HERE / name).exists():
         shutil.copy(HERE / name, OUT / name)
 (OUT / ".nojekyll").write_text("")
+# The site's own address (GitHub Pages reads it from this file when publishing from a branch).
+DOMAIN = "app.bravozulu.co.nz"
+if not FAKE:
+    (OUT / "CNAME").write_text(DOMAIN + "\n")
 
 sizes = {p.name: p.stat().st_size for p in OUT.iterdir() if p.is_file()}
 print("built", OUT, sizes)
