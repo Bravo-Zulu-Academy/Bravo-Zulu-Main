@@ -24,25 +24,23 @@ ZULU = ('<svg viewBox="0 0 60 60" style="display:block;width:100%;height:100%"><
 
 ICON = f'<!doctype html><html><body style="margin:0">{ZULU}</body></html>'
 
-ROPE = "repeating-linear-gradient(-50deg,#B48F57 0 7px,#8A6B3C 7px 11px)"
 OG = f'''<!doctype html><html><head><style>{FACES}
 * {{ box-sizing: border-box; }}
 body {{ margin: 0; width: 1200px; height: 630px; background: #F3F6F8; color: #10213A; font-family: "Atkinson Hyperlegible"; overflow: hidden; position: relative; }}
 .brand {{ position: absolute; left: 80px; top: 64px; display: flex; align-items: center; gap: 16px; font: 800 34px/1 "Archivo"; font-stretch: 112%; }}
 .brand svg {{ width: 30px; height: 46px; color: #10213A; }}
-h1 {{ position: absolute; left: 80px; top: 176px; margin: 0; width: 820px; font: 850 76px/.98 "Archivo"; font-stretch: 118%; letter-spacing: -.015em; }}
-.schools {{ position: absolute; left: 80px; bottom: 64px; display: flex; gap: 22px; align-items: center; }}
-.schools svg {{ width: 84px; height: 84px; }}
-.schools p {{ margin: 0 0 0 8px; font-size: 26px; color: #4A5A6F; }}
-.rope {{ position: absolute; left: 912px; top: 0; height: 630px; width: 8px; background: {ROPE}; border-radius: 4px; }}
-.flags {{ position: absolute; left: 920px; top: 70px; width: 216px; display: grid; gap: 28px; }}
-.flags svg {{ width: 100%; height: auto; display: block; }}
+h1 {{ position: absolute; left: 80px; top: 176px; margin: 0; width: 670px; font: 850 72px/.98 "Archivo"; font-stretch: 118%; letter-spacing: -.015em; }}
+p {{ position: absolute; left: 80px; bottom: 72px; margin: 0; font-size: 28px; color: #4A5A6F; }}
+.a {{ position: absolute; width: 210px; height: 210px; }}
+.a svg {{ width: 100%; height: 100%; }}
+.k {{ left: 770px; top: 52px; filter: drop-shadow(0 12px 20px rgba(16, 33, 58, .18)); }}
+.o {{ left: 955px; top: 210px; }}
+.t {{ left: 770px; top: 368px; }}
 </style></head><body>
 <div class="brand">{art.bz_mark()}<span>Bravo Zulu Academy</span></div>
 <h1>Adventure schools for young explorers</h1>
-<div class="schools">{art.emblem_kea("")}{art.emblem_orca("")}{art.emblem_tuatara("")}<p>Flying, sailing and exploring Aotearoa</p></div>
-<div class="rope"></div>
-<div class="flags">{art.flag("B", False)}{art.flag("Z", False)}</div>
+<p>Flying, sailing and exploring Aotearoa</p>
+<div class="a k">{art.emblem_kea("")}</div><div class="a o">{art.emblem_orca("")}</div><div class="a t">{art.emblem_tuatara("")}</div>
 </body></html>'''
 
 jobs = []

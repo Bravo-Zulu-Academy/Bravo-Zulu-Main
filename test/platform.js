@@ -40,13 +40,22 @@ const registrations = page => page.evaluate(async () =>
     const links = await page.evaluate(() => [...document.querySelectorAll("a")].map(a => a.getAttribute("href")));
     for (const href of ["/kea/", "/orca/", "/tuatara/", "/kea/?join", "#schools"]) check("home links to " + href, links.includes(href));
     check("one main heading", await page.evaluate(() => document.querySelectorAll("h1").length === 1));
-    check("flags and emblems are named for screen readers", await page.evaluate(() =>
-      [...document.querySelectorAll("main svg[role=img]")].every(s => (s.getAttribute("aria-label") || "").length > 3)
-      && document.querySelectorAll("main svg[role=img]").length >= 8));
+    check("no flags on the home page itself", await page.evaluate(() => document.querySelectorAll("main .flag").length === 0));
+    for (const [w, h] of [[1366, 900], [820, 1180], [390, 844]]) {
+      await page.setViewportSize({ width: w, height: h });
+      const placed = await page.$$eval(".school", rows => rows.map(r => {
+        const a = r.querySelector(".school-art svg").getBoundingClientRect(), t = r.querySelector("h3").getBoundingClientRect();
+        return a.right <= t.left + 1 && a.top < t.bottom && a.bottom > t.top;
+      }));
+      check(`each school's animal sits to the left of its name at ${w}px`, placed.length === 3 && placed.every(Boolean), JSON.stringify(placed));
+    }
+    await page.setViewportSize({ width: 1180, height: 820 });
     for (const [path, title] of [["orca/", "Orca Sailing School"], ["tuatara/", "Tuatara Adventure School"]]) {
       const r = await page.goto(HOST + path);
       check(title + " page loads", r.status() === 200 && (await page.textContent("h1")).includes(title));
       check(title + " page lists nine planned lessons", (await page.$$eval(".plan li", l => l.length)) === 9);
+      check(title + " picture is named for screen readers", await page.evaluate(() =>
+        [...document.querySelectorAll("main svg[role=img]")].some(s => (s.getAttribute("aria-label") || "").length > 3)));
     }
     const nf = await page.goto(HOST + "404.html");
     check("404 page has a way back", nf.status() === 200 && (await page.$$eval("main a", a => a.map(x => x.getAttribute("href")))).includes("/"));

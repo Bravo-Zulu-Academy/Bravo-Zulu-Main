@@ -24,8 +24,8 @@ tools that turn that page into the website, and the Bravo Zulu pages around it.
   `?join` opens on the sign-up form.
 - `site-src/firebase-config.json`: the Firebase web app config (not secret; written into
   `config.js`; not committed).
-- `platform-src/`: the Bravo Zulu pages. `art.py` draws the signal flags and the school
-  emblems, `build_platform.py` writes the pages and puts the app under `/kea/`, and
+- `platform-src/`: the Bravo Zulu pages. `art.py` draws the school animals and the
+  small Bravo Zulu flag logo, `build_platform.py` writes the pages and puts the app under `/kea/`, and
   `render_assets.py` draws the icons and the link-preview picture into `platform-src/assets/`.
 - `test/`: Playwright tests against a stand-in Firebase (`test/fakefb/`): `platform.js` (the
   Bravo Zulu pages and the move of the app to `/kea/`), `site.js`, `signup.js`,
