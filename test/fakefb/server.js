@@ -1,6 +1,7 @@
 // Test server: serves the website and plays "the cloud" (auth + Firestore with the same rules as firestore.rules).
 const http = require("http"), fs = require("fs"), path = require("path");
-const ROOT = process.argv[2], PORT = Number(process.argv[3] || 8765);
+let ROOT = process.argv[2];
+const PORT = Number(process.argv[3] || 8765);
 const USERS = { "family@example.com": { password: "flyhigh", uid: "uid-family" }, "other@example.com": { password: "other", uid: "uid-other" } };
 const docs = {};
 let offline = false;
@@ -12,6 +13,8 @@ http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
   if (url.pathname === "/__offline") { offline = url.searchParams.get("on") === "1"; return send(res, 200, { offline }); }
   if (url.pathname === "/__dump") return send(res, 200, docs);
+  // Tests: serve a different folder at the same address (the cloud data stays), like a new deploy.
+  if (url.pathname === "/__root") { ROOT = url.searchParams.get("dir"); return send(res, 200, { ROOT }); }
   if (url.pathname === "/__users") return send(res, 200, Object.keys(USERS));
   if (url.pathname.startsWith("/__auth") || url.pathname.startsWith("/__docs") || url.pathname === "/__signup" || url.pathname === "/__deleteuser") {
     if (offline) return send(res, 503, { code: "unavailable" });

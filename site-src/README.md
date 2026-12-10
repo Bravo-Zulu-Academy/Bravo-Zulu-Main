@@ -3,11 +3,11 @@
 A ground school for young pilots: three flight plans of nine lessons, hands-on activities,
 check rides, badges and a logbook. Made for Angus, to use on an iPad or a laptop.
 
-**Open it:** https://app.bravozulu.co.nz/ (also reachable at https://bravo-zulu-flight-academy.github.io/kea-flight-school/, which forwards there)
+**Open it:** https://app.bravozulu.co.nz/kea/ (part of the Bravo Zulu Academy site; its home page is one level up)
 
 ## How it works
 
-- The whole app is `index.html`, served by GitHub Pages.
+- The whole app is `kea/index.html`, served by GitHub Pages with the rest of the Bravo Zulu site.
 - Progress is saved to **Google Firebase** (Cloud Firestore), so it follows each pilot to any
   device and survives a reset iPad or laptop. Any grown-up can create a family login (Firebase
   Authentication, email and password) and add their children as pilots inside it. Each family
@@ -37,8 +37,8 @@ the privacy note ("What Kea Flight School keeps"), which is also on the sign-in 
 ## Firebase setup (once)
 
 1. Create a Firebase project.
-2. Authentication: turn on **Email/Password** and add `app.bravozulu.co.nz` and `bravo-zulu-flight-academy.github.io` to
-   the authorized domains. Leave the user actions (sign-up and delete) switched on: families
+2. Authentication: turn on **Email/Password** and add the site's address (`app.bravozulu.co.nz`, and
+   `bravozulu.co.nz` once the site moves there) to the authorized domains. Leave the user actions (sign-up and delete) switched on: families
    create and delete their own logins in the app.
 3. Firestore Database (Standard edition, australia-southeast1, production mode), then publish
    the rules in `firestore.rules`.

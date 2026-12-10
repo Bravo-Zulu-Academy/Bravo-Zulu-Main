@@ -5,8 +5,8 @@ const { spawn } = require("child_process");
 const fs = require("fs");
 const useFonts = require("./fonts");
 const checkRide = require("./ride");
-const PORT = 8765, BASE = `http://localhost:${PORT}/`;
-const ROOT = __dirname + "/../site-test";
+const PORT = 8765, HOST = `http://localhost:${PORT}/`, BASE = HOST + "kea/";
+const ROOT = __dirname + "/../platform-test";
 const SHOTS = __dirname + "/../shots-site";
 fs.mkdirSync(SHOTS, { recursive: true });
 const ANGUS = JSON.parse(fs.readFileSync(__dirname + "/angus.json", "utf8"));
@@ -15,7 +15,7 @@ const IMPORT = b64(JSON.stringify({ pilots: { angus: ANGUS } }));
 const results = [];
 const check = (name, ok, extra) => { results.push([name, ok]); console.log((ok ? "PASS " : "FAIL ") + name + (extra ? " | " + extra : "")); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const api = path => fetch(BASE + path).then(r => r.json());
+const api = path => fetch(HOST + path).then(r => r.json());
 
 async function device(browser, name, w = 1180, h = 820) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h } });

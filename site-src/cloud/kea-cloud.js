@@ -20,6 +20,7 @@ import {
 
 const LS_KEY = "kea-flight-school.v1";
 const UID_KEY = "kea-flight-school.uid";
+const PROJECT_KEY = "kea-flight-school.project";
 const NOTE_KEY = "kea-flight-school.note";
 const MIN_PASSWORD = 8;
 const boot = window.__keaBoot;
@@ -32,9 +33,18 @@ const TEXT = {
   signup: { title: "Create a family login", go: "Create login", busy: "Creating…", swap: "Already have a family login? Sign in",
     intro: "One login for the whole family. Add each child as a pilot inside it, and their badges save to the cloud so they follow them to any device." }
 };
+// A "Create a family login" link from the Bravo Zulu home page ends in ?join: open on the sign-up form.
+const JOIN = (() => {
+  const q = new URLSearchParams(location.search);
+  if (!q.has("join")) return false;
+  q.delete("join");
+  const rest = q.toString();
+  try { history.replaceState(history.state, "", location.pathname + (rest ? "?" + rest : "") + location.hash); } catch (e) {}
+  return true;
+})();
 const gate = {
   el: $("gate"),
-  mode: "signin",
+  mode: JOIN ? "signup" : "signin",
   show(mode, msg, good) {
     this.mode = mode;
     this.el.hidden = false;
@@ -198,16 +208,19 @@ function start() {
       gate.show(gate.mode === "signup" ? "signup" : "signin", note === "deleted" ? "Your family's logbook and login have been deleted." : "", true);
       return;
     }
-    let lastUid = null;
-    try { lastUid = localStorage.getItem(UID_KEY); } catch (e) { lastUid = null; }
+    let lastUid = null, lastProject = null;
+    try { lastUid = localStorage.getItem(UID_KEY); lastProject = localStorage.getItem(PROJECT_KEY); } catch (e) { lastUid = null; }
+    const project = String(cfg.projectId || "");
     if (lastUid && lastUid !== user.uid) {
-      /* A different family login on this device: drop the other family's copy first. */
-      forgetLocal();
-      try { localStorage.setItem(UID_KEY, user.uid); } catch (e) { /* ignore */ }
+      /* The logbook moved to a new Firebase project: this device's pilots came from the old one,
+         so bring them into this login. Same project, different login: another family, so drop
+         the other family's copy first. */
+      if (lastProject !== project) carryLocal(); else forgetLocal();
+      remember(user.uid, project);
       location.reload();
       return;
     }
-    try { localStorage.setItem(UID_KEY, user.uid); } catch (e) { /* ignore */ }
+    remember(user.uid, project);
     current = user.uid;
     window.keaCloud = { email: user.email || "", signOut: familySignOut, deleteFamily };
     gate.hide();
@@ -251,6 +264,18 @@ function start() {
   });
 }
 
+function remember(uid, project) {
+  try { localStorage.setItem(UID_KEY, uid); localStorage.setItem(PROJECT_KEY, project); } catch (e) { /* ignore */ }
+}
+/* Mark this device's pilots to be sent to the cloud logbook as soon as it opens. */
+function carryLocal() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {};
+    const pilots = saved.pilots && typeof saved.pilots === "object" ? saved.pilots : {};
+    for (const id of Object.keys(pilots)) if (pilots[id] && typeof pilots[id] === "object") pilots[id]._pending = true;
+    localStorage.setItem(LS_KEY, JSON.stringify(saved));
+  } catch (e) { /* storage blocked */ }
+}
 /* Forget this device's copy of the pilots (sign-out, deletion or a different family). Keep sound and voice settings. */
 function forgetLocal() {
   try {

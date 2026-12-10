@@ -2,6 +2,11 @@ node_modules/
 kea.html
 site/
 site-test/
+platform/
+platform-test/
+fonts/
 shots-site/
+shots-bz/
 test/angus.json
 site-src/firebase-config.json
+__pycache__/

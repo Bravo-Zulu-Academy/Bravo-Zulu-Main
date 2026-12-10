@@ -97,9 +97,13 @@ js = rep(js, '''      State.mode = "local"; State.db = null;
       toast("Couldn't save to the cloud logbook. Progress is kept on this device for now.");''')
 
 # One-time progress transfer link (?import=...), applied when the cloud logbook first opens.
+js = rep(js, '''      const merged = {};
+      for (const id of Object.keys(remote)) merged[id] = mergePilot(remote[id], State.pilots[id]);''', '''      const carried = State.synced ? [] : Object.keys(State.pilots).filter(id => State.pilots[id]._pending);
+      const merged = {};
+      for (const id of Object.keys(remote)) merged[id] = mergePilot(remote[id], State.pilots[id]);''')
 js = rep(js, '''      State.pilots = merged;
       State.synced = true;''', '''      State.pilots = merged;
-      if (!State.synced) applyImport();
+      if (!State.synced) uploadCarried(carried, applyImport());
       State.synced = true;''')
 js = rep(js, "async function initStore() {", '''/* One-time transfer of progress from another copy of Kea Flight School:
    ?import=<base64url of {"pilots": {"<id>": {...}}}>. It is read straight away (and kept for
@@ -116,7 +120,7 @@ try {
 } catch (e) { /* no import */ }
 function totalStars(p) { return Object.keys(p.lessons).reduce((n, id) => n + (p.lessons[id].stars || 0), 0); }
 function applyImport() {
-  if (!IMPORT_RAW) return;
+  if (!IMPORT_RAW) return false;
   const raw = IMPORT_RAW;
   IMPORT_RAW = null;
   try { sessionStorage.removeItem(IMPORT_KEY); } catch (e) { /* ignore */ }
@@ -126,7 +130,7 @@ function applyImport() {
     const data = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
     pilots = data && data.pilots && typeof data.pilots === "object" ? data.pilots : null;
   } catch (e) { pilots = null; }
-  if (!pilots || !Object.keys(pilots).length) { setTimeout(() => toast("That transfer link didn't work."), 700); return; }
+  if (!pilots || !Object.keys(pilots).length) { setTimeout(() => toast("That transfer link didn't work."), 700); return true; }
   const names = [];
   for (const key of Object.keys(pilots)) {
     const incoming = normPilot(pilots[key]);
@@ -140,6 +144,19 @@ function applyImport() {
     if (State.db) State.db.collection("pilots").doc(id).set(normPilot(next)).catch(e => console.warn("Import:", e));
   }
   setTimeout(() => toast("Progress for " + names.join(" and ") + " is now in the cloud logbook."), 700);
+  return true;
+}
+/* Pilots this device was holding that the cloud doesn't have yet (made before the first sync, or
+   carried over when the logbook moved to a new Firebase project): send them up now. */
+function uploadCarried(ids, quiet) {
+  const names = [];
+  for (const id of ids) {
+    const p = State.pilots[id];
+    if (!p || !State.db) continue;
+    names.push(p.name);
+    State.db.collection("pilots").doc(id).set(normPilot(p)).then(() => { if (State.pilots[id]) { delete State.pilots[id]._pending; saveLocal(); } }, e => console.warn("Carry over:", e));
+  }
+  if (names.length && !quiet) setTimeout(() => toast("Progress for " + names.join(" and ") + " is now in the cloud logbook."), 700);
 }
 
 async function initStore() {''')

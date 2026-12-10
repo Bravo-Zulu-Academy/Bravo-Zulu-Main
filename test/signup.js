@@ -4,7 +4,7 @@ const { chromium } = require("playwright");
 const { spawn } = require("child_process");
 const fs = require("fs");
 const useFonts = require("./fonts");
-const PORT = 8767, BASE = `http://localhost:${PORT}/`;
+const PORT = 8767, HOST = `http://localhost:${PORT}/`, BASE = HOST + "kea/";
 const SHOTS = __dirname + "/../shots-site";
 fs.mkdirSync(SHOTS, { recursive: true });
 const ANGUS = JSON.parse(fs.readFileSync(__dirname + "/angus.json", "utf8"));
@@ -12,7 +12,7 @@ const b64 = s => Buffer.from(s, "utf8").toString("base64").replace(/\+/g, "-").r
 const results = [];
 const check = (name, ok, extra) => { results.push([name, ok]); console.log((ok ? "PASS " : "FAIL ") + name + (extra ? " | " + extra : "")); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const api = path => fetch(BASE + path).then(r => r.json());
+const api = path => fetch(HOST + path).then(r => r.json());
 const msg = page => page.textContent("#gateMsg");
 
 async function device(browser, w, h) {
@@ -34,7 +34,7 @@ async function submit(page, email, pass, confirm, adult) {
 }
 
 (async () => {
-  const server = spawn("node", [__dirname + "/fakefb/server.js", __dirname + "/../site-test", String(PORT)], { stdio: "ignore" });
+  const server = spawn("node", [__dirname + "/fakefb/server.js", __dirname + "/../platform-test", String(PORT)], { stdio: "ignore" });
   await sleep(500);
   const browser = await chromium.launch();
   try {

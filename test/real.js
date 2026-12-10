@@ -3,10 +3,10 @@
 const { chromium } = require("playwright");
 const { spawn } = require("child_process");
 const useFonts = require("./fonts");
-const PORT = 8766, BASE = `http://localhost:${PORT}/`;
+const PORT = 8766, HOST = `http://localhost:${PORT}/`, BASE = HOST + "kea/";
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
-  const server = spawn("node", [__dirname + "/fakefb/server.js", __dirname + "/../site", String(PORT)], { stdio: "ignore" });
+  const server = spawn("node", [__dirname + "/fakefb/server.js", __dirname + "/../platform", String(PORT)], { stdio: "ignore" });
   await sleep(400);
   const browser = await chromium.launch();
   for (const mode of ["placeholder", "configured"]) {
