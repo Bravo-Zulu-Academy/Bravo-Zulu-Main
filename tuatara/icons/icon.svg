@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#F5D76E"/><g transform="translate(3.2 6.4) scale(0.9)">  <path fill="#5B6B3C" d="M4 64 C6 52 14 44 26 41 C40 38 52 46 56 64 Z"/>
+  <path fill="#3A4626" opacity=".55" d="M20 52 a2.6 1.6 0 1 0 .1 0 M33 49 a2.2 1.4 0 1 0 .1 0 M42 55 a2.4 1.5 0 1 0 .1 0 M27 59 a2 1.3 0 1 0 .1 0"/>
+  <polygon fill="#E8E1C4" points="5,57 7,51 9,55 11,48 13,52 15,45 17,49 19,42 21,46 23,39 25,43 26,37 28,41"/>
+  <path fill="#6F7F4A" d="M18 40 C17 30 26 24 38 24 C49 24 58 27 61 33 C62.5 37 59 41 52 42 C44 43.5 31 45 24 44 Z"/>
+  <path fill="none" stroke="#3A4626" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M40 39.5 C47 40 54 39 60 35.5"/>
+  <circle fill="#2B2B2B" cx="44" cy="31.5" r="4.4"/><ellipse fill="#16110C" cx="44.2" cy="31.5" rx="1.3" ry="3.4"/><circle fill="#FFFFFF" cx="42.9" cy="29.8" r="1"/>
+  <circle fill="#16110C" cx="58.2" cy="31.6" r=".9"/>
+  <path fill="#86603A" d="M15 25 C22 18.5 48 16 62 22 C53 24.5 28 26.5 15 25 Z"/>
+  <path fill="#A77B4A" d="M25 21.5 C25 11 47 9.5 49 19.5 C42 21 32 21.8 25 21.5 Z"/>
+  <path fill="#F06A1C" d="M25.4 19 C32 19.6 42 18.8 48.6 17.2 L49 19.5 C42 21 32 21.8 25 21.5 Z"/>
+</g></svg>

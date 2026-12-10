@@ -9,5 +9,13 @@ service cloud.firestore {
         && request.resource.data.name.size() <= 40
         && request.resource.data.log.size() <= 400;
     }
+    // Tuatara Adventure School: the same family login, with its own explorers.
+    match /families/{familyId}/explorers/{explorerId} {
+      allow read, delete: if request.auth != null && request.auth.uid == familyId;
+      allow create, update: if request.auth != null && request.auth.uid == familyId
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.log.size() <= 400;
+    }
   }
 }
