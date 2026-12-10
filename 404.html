@@ -23,7 +23,7 @@
 :root {
   --bg: #F3F6F8; --surface: #FFFFFF; --ink: #10213A; --ink-2: #4A5A6F; --line: #D2DCE3;
   --red: #D7262E; --yellow: #FFC915; --blue: #1D4FA0; --open: #1D4FA0; --on-open: #FFFFFF;
-  --rope: #B48F57; --rope-2: #8A6B3C; --focus: #1D4FA0;
+  --focus: #1D4FA0;
   --display: "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif;
   --body: "Atkinson Hyperlegible", Verdana, "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
@@ -31,7 +31,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0B1A2E; --surface: #11243D; --ink: #E8EEF5; --ink-2: #A9B8CA; --line: #22395A;
-    --open: #FFC915; --on-open: #10213A; --rope: #C7A46C; --rope-2: #9A7A47; --focus: #FFC915;
+    --open: #FFC915; --on-open: #10213A; --focus: #FFC915;
     color-scheme: dark;
   }
 }
@@ -62,44 +62,29 @@ p { margin: 0; }
 .btn-plain { box-shadow: inset 0 0 0 2px var(--line); }
 .btn-plain:hover { box-shadow: inset 0 0 0 2px var(--ink); }
 
-/* Rope */
-.rope { background: repeating-linear-gradient(-50deg, var(--rope) 0 5px, var(--rope-2) 5px 8px); border-radius: 3px; }
-
-/* Hero: the Bravo Zulu hoist */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(170px, 21vw, 240px); gap: 56px; padding-top: 28px; padding-bottom: 72px; }
-.hero h1 { font-stretch: 118%; font-weight: 850; font-size: clamp(2.75rem, 6.4vw, 5.1rem); line-height: .96; letter-spacing: -.015em; max-width: 11.5ch; margin-bottom: 24px; }
-.lede { font-size: 1.25rem; color: var(--ink-2); max-width: 32em; margin-bottom: 32px; }
-.hoist { position: relative; margin: 0; min-height: 330px; padding-top: 14px; }
-.hoist .rope { position: absolute; left: 10px; top: -400px; bottom: 0; width: 5px; }
-.hoist-window { position: absolute; left: 15px; right: 0; top: 14px; bottom: 0; overflow: hidden; }
-.hoist-flags { display: grid; gap: 14px; }
-.hoist-flags .flag { width: 100%; height: auto; }
-.hoist figcaption { position: absolute; left: 30px; right: 0; bottom: 0; font-size: .95rem; color: var(--ink-2); line-height: 1.4; }
+/* Hero */
+.hero { padding-top: 36px; padding-bottom: 64px; }
+.hero h1 { font-stretch: 118%; font-weight: 850; font-size: clamp(2.75rem, 6.6vw, 5.25rem); line-height: .96; letter-spacing: -.015em; margin-bottom: 26px; }
+.lede { font-size: 1.25rem; color: var(--ink-2); max-width: 34em; margin-bottom: 32px; }
 @media (prefers-reduced-motion: no-preference) {
-  .hoist-flags { animation: hoist 1.5s cubic-bezier(.16, .84, .3, 1) .2s both; }
-  @keyframes hoist { from { transform: translateY(620px); } to { transform: none; } }
   html { scroll-behavior: smooth; }
 }
 
-/* The schools, hanging from one halyard */
-.schools { padding-top: 24px; padding-bottom: 80px; }
+/* The schools: each animal beside its school's name */
+.schools { padding-top: 16px; padding-bottom: 80px; }
 .schools > h2, .grownups h2 { font-stretch: 112%; font-weight: 800; font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.04; letter-spacing: -.01em; margin-bottom: 12px; }
 .section-lede { color: var(--ink-2); max-width: 36em; margin-bottom: 44px; }
-.halyard { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 40px; }
-.halyard::before { content: ""; position: absolute; left: 30px; top: -26px; bottom: 32px; width: 5px; background: repeating-linear-gradient(-50deg, var(--rope) 0 5px, var(--rope-2) 5px 8px); border-radius: 3px; }
-.school { position: relative; display: grid; grid-template-columns: 120px minmax(0, 1fr) clamp(150px, 19vw, 210px); gap: 32px; align-items: center; }
-.school-flag { --fw: 80px; position: relative; padding-left: 35px; align-self: start; padding-top: 6px; }
-.school-flag .flag { width: var(--fw); height: auto; }
-.school-flag::before, .school-flag::after { content: ""; position: absolute; left: 27px; width: 12px; height: 7px; border-radius: 4px; background: var(--rope-2); }
-.school-flag::before { top: 4px; }
-.school-flag::after { top: calc(var(--fw) * 2 / 3); }
+.school-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 52px; }
+.school { display: grid; grid-template-columns: clamp(112px, 11vw, 148px) minmax(0, 1fr); column-gap: clamp(24px, 3vw, 40px); row-gap: 12px; align-items: start; }
+.school-art { grid-row: 1 / span 2; }
+.school-head { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding-top: 14px; }
+.school-body { grid-column: 2; }
 .school h3 { font-stretch: 108%; font-weight: 800; font-size: clamp(1.6rem, 2.6vw, 2rem); line-height: 1.05; }
-.school-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 10px; }
 .status { font-weight: 700; font-size: .9rem; padding: 3px 11px; border-radius: 999px; white-space: nowrap; }
 .status-open { background: var(--open); color: var(--on-open); }
 .status-soon { box-shadow: inset 0 0 0 1.5px var(--ink-2); color: var(--ink-2); }
 .school p { max-width: 34em; margin-bottom: 18px; }
-.school .emblem { width: 100%; height: auto; }
+.school .emblem, .school-hero .emblem { width: 100%; height: auto; }
 .school-kea .emblem { filter: drop-shadow(0 10px 18px rgba(16, 33, 58, .16)); }
 
 /* For grown-ups */
@@ -120,38 +105,26 @@ p { margin: 0; }
 .privacy b { color: var(--ink); }
 
 /* A school's own page */
-.school-hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 30vw, 340px); gap: 56px; align-items: start; padding-top: 28px; padding-bottom: 80px; }
-.school-hero h1 { font-stretch: 116%; font-weight: 850; font-size: clamp(2.5rem, 5.6vw, 4.4rem); line-height: .98; letter-spacing: -.015em; margin: 14px 0 14px; }
-.page-flag { position: relative; padding-left: 22px; width: 104px; }
-.page-flag .rope { position: absolute; left: 0; top: -60px; bottom: -6px; width: 5px; }
-.page-flag .flag { width: 82px; height: auto; }
+.school-hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 30vw, 340px); gap: 56px; align-items: start; padding-top: 36px; padding-bottom: 80px; }
+.school-hero h1 { font-stretch: 116%; font-weight: 850; font-size: clamp(2.5rem, 5.6vw, 4.4rem); line-height: .98; letter-spacing: -.015em; margin: 0 0 14px; }
 .school-hero .lede { margin: 18px 0 28px; }
 .plan-title { font-family: var(--display); font-stretch: 108%; font-weight: 800; font-size: 1.4rem; margin-bottom: 12px; }
 .plan { margin: 0 0 32px; padding: 0; list-style: none; counter-reset: plan; columns: 2 16em; column-gap: 32px; }
 .plan li { counter-increment: plan; break-inside: avoid; padding: 6px 0 6px 40px; position: relative; }
 .plan li::before { content: counter(plan); position: absolute; left: 0; top: 6px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .9rem; box-shadow: inset 0 0 0 1.5px var(--line); color: var(--ink-2); }
-.school-hero .emblem { width: 100%; height: auto; }
 
-/* Narrow screens */
+/* Narrow screens: the animal sits beside the name, the words run full width beneath */
 @media (max-width: 760px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 44px; padding-top: 8px; padding-bottom: 56px; }
-  .hoist { min-height: 0; padding-top: 0; }
-  .hoist .rope { left: -24px; right: -24px; top: 0; bottom: auto; width: auto; height: 5px; }
-  .hoist-window { position: static; overflow: visible; }
-  .hoist-flags { display: flex; gap: 12px; padding: 3px 0 0 12px; animation: none; }
-  .hoist-flags .flag { width: 96px; }
-  .hoist figcaption { position: static; margin-top: 14px; max-width: 30em; }
-  .school { grid-template-columns: 64px minmax(0, 1fr); gap: 12px 14px; }
-  .school-flag { --fw: 48px; padding-left: 13px; }
-  .school-flag::before, .school-flag::after { left: 5px; width: 11px; }
-  .halyard::before { left: 8px; }
+  .hero { padding-top: 16px; padding-bottom: 48px; }
+  .school-list { gap: 44px; }
+  .school { grid-template-columns: 84px minmax(0, 1fr); column-gap: 16px; row-gap: 16px; align-items: center; }
+  .school-art { grid-row: 1; }
+  .school-head { grid-row: 1; padding-top: 0; }
+  .school-body { grid-column: 1 / -1; }
   .school h3 { font-size: 1.45rem; font-stretch: 100%; }
-  .school-art { grid-column: 2; grid-row: 1; width: 104px; }
-  .school-body { grid-column: 2; }
-  .school-flag { grid-row: 1 / span 2; }
   .grownups { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 48px; padding-bottom: 56px; }
-  .school-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-bottom: 56px; }
-  .school-hero .art { order: -1; width: 128px; justify-self: end; margin-bottom: -76px; }
+  .school-hero { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 16px; padding-bottom: 56px; }
+  .school-hero .art { order: -1; width: 112px; }
 }
 @media (max-width: 430px) {
   .brand { font-size: 1.08rem; font-stretch: 104%; gap: 10px; }
@@ -172,6 +145,6 @@ p { margin: 0; }
   </div>
 </section>
 </main>
-<footer class="band"><div class="wrap foot"><div class="foot-row"><p>Bravo Zulu Academy. Made in Aotearoa New Zealand.</p><p><a href="/kea/">Kea Flight School</a></p></div><details class="privacy"><summary>What Bravo Zulu keeps</summary><p><b>What:</b> the family login’s email address, and for each child their first name, lessons done, badges, stars and logbook entries (dates and scores).</p><p><b>Why:</b> to save progress and let it follow each child to any device the family signs in on. There are no ads and no analytics, and nothing is shared or sold.</p><p><b>Where:</b> Google Firebase, Google’s cloud database service. Only your family login can open your children’s progress in the schools. The people who run Bravo Zulu can see the database in Firebase in order to look after it.</p><p><b>Deleting:</b> a grown-up can delete the family’s logbook and login at any time in Pilots and settings, under Grown-ups only.</p></details></div></footer>
+<footer class="band"><div class="wrap foot"><div class="foot-row"><p>Bravo Zulu is the signal sailors and pilots use to say “well done”. Made in Aotearoa New Zealand.</p><p><a href="/kea/">Kea Flight School</a></p></div><details class="privacy"><summary>What Bravo Zulu keeps</summary><p><b>What:</b> the family login’s email address, and for each child their first name, lessons done, badges, stars and logbook entries (dates and scores).</p><p><b>Why:</b> to save progress and let it follow each child to any device the family signs in on. There are no ads and no analytics, and nothing is shared or sold.</p><p><b>Where:</b> Google Firebase, Google’s cloud database service. Only your family login can open your children’s progress in the schools. The people who run Bravo Zulu can see the database in Firebase in order to look after it.</p><p><b>Deleting:</b> a grown-up can delete the family’s logbook and login at any time in Pilots and settings, under Grown-ups only.</p></details></div></footer>
 </body>
 </html>

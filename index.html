@@ -23,7 +23,7 @@
 :root {
   --bg: #F3F6F8; --surface: #FFFFFF; --ink: #10213A; --ink-2: #4A5A6F; --line: #D2DCE3;
   --red: #D7262E; --yellow: #FFC915; --blue: #1D4FA0; --open: #1D4FA0; --on-open: #FFFFFF;
-  --rope: #B48F57; --rope-2: #8A6B3C; --focus: #1D4FA0;
+  --focus: #1D4FA0;
   --display: "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif;
   --body: "Atkinson Hyperlegible", Verdana, "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
@@ -31,7 +31,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0B1A2E; --surface: #11243D; --ink: #E8EEF5; --ink-2: #A9B8CA; --line: #22395A;
-    --open: #FFC915; --on-open: #10213A; --rope: #C7A46C; --rope-2: #9A7A47; --focus: #FFC915;
+    --open: #FFC915; --on-open: #10213A; --focus: #FFC915;
     color-scheme: dark;
   }
 }
@@ -62,44 +62,29 @@ p { margin: 0; }
 .btn-plain { box-shadow: inset 0 0 0 2px var(--line); }
 .btn-plain:hover { box-shadow: inset 0 0 0 2px var(--ink); }
 
-/* Rope */
-.rope { background: repeating-linear-gradient(-50deg, var(--rope) 0 5px, var(--rope-2) 5px 8px); border-radius: 3px; }
-
-/* Hero: the Bravo Zulu hoist */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(170px, 21vw, 240px); gap: 56px; padding-top: 28px; padding-bottom: 72px; }
-.hero h1 { font-stretch: 118%; font-weight: 850; font-size: clamp(2.75rem, 6.4vw, 5.1rem); line-height: .96; letter-spacing: -.015em; max-width: 11.5ch; margin-bottom: 24px; }
-.lede { font-size: 1.25rem; color: var(--ink-2); max-width: 32em; margin-bottom: 32px; }
-.hoist { position: relative; margin: 0; min-height: 330px; padding-top: 14px; }
-.hoist .rope { position: absolute; left: 10px; top: -400px; bottom: 0; width: 5px; }
-.hoist-window { position: absolute; left: 15px; right: 0; top: 14px; bottom: 0; overflow: hidden; }
-.hoist-flags { display: grid; gap: 14px; }
-.hoist-flags .flag { width: 100%; height: auto; }
-.hoist figcaption { position: absolute; left: 30px; right: 0; bottom: 0; font-size: .95rem; color: var(--ink-2); line-height: 1.4; }
+/* Hero */
+.hero { padding-top: 36px; padding-bottom: 64px; }
+.hero h1 { font-stretch: 118%; font-weight: 850; font-size: clamp(2.75rem, 6.6vw, 5.25rem); line-height: .96; letter-spacing: -.015em; margin-bottom: 26px; }
+.lede { font-size: 1.25rem; color: var(--ink-2); max-width: 34em; margin-bottom: 32px; }
 @media (prefers-reduced-motion: no-preference) {
-  .hoist-flags { animation: hoist 1.5s cubic-bezier(.16, .84, .3, 1) .2s both; }
-  @keyframes hoist { from { transform: translateY(620px); } to { transform: none; } }
   html { scroll-behavior: smooth; }
 }
 
-/* The schools, hanging from one halyard */
-.schools { padding-top: 24px; padding-bottom: 80px; }
+/* The schools: each animal beside its school's name */
+.schools { padding-top: 16px; padding-bottom: 80px; }
 .schools > h2, .grownups h2 { font-stretch: 112%; font-weight: 800; font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.04; letter-spacing: -.01em; margin-bottom: 12px; }
 .section-lede { color: var(--ink-2); max-width: 36em; margin-bottom: 44px; }
-.halyard { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 40px; }
-.halyard::before { content: ""; position: absolute; left: 30px; top: -26px; bottom: 32px; width: 5px; background: repeating-linear-gradient(-50deg, var(--rope) 0 5px, var(--rope-2) 5px 8px); border-radius: 3px; }
-.school { position: relative; display: grid; grid-template-columns: 120px minmax(0, 1fr) clamp(150px, 19vw, 210px); gap: 32px; align-items: center; }
-.school-flag { --fw: 80px; position: relative; padding-left: 35px; align-self: start; padding-top: 6px; }
-.school-flag .flag { width: var(--fw); height: auto; }
-.school-flag::before, .school-flag::after { content: ""; position: absolute; left: 27px; width: 12px; height: 7px; border-radius: 4px; background: var(--rope-2); }
-.school-flag::before { top: 4px; }
-.school-flag::after { top: calc(var(--fw) * 2 / 3); }
+.school-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 52px; }
+.school { display: grid; grid-template-columns: clamp(112px, 11vw, 148px) minmax(0, 1fr); column-gap: clamp(24px, 3vw, 40px); row-gap: 12px; align-items: start; }
+.school-art { grid-row: 1 / span 2; }
+.school-head { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding-top: 14px; }
+.school-body { grid-column: 2; }
 .school h3 { font-stretch: 108%; font-weight: 800; font-size: clamp(1.6rem, 2.6vw, 2rem); line-height: 1.05; }
-.school-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 10px; }
 .status { font-weight: 700; font-size: .9rem; padding: 3px 11px; border-radius: 999px; white-space: nowrap; }
 .status-open { background: var(--open); color: var(--on-open); }
 .status-soon { box-shadow: inset 0 0 0 1.5px var(--ink-2); color: var(--ink-2); }
 .school p { max-width: 34em; margin-bottom: 18px; }
-.school .emblem { width: 100%; height: auto; }
+.school .emblem, .school-hero .emblem { width: 100%; height: auto; }
 .school-kea .emblem { filter: drop-shadow(0 10px 18px rgba(16, 33, 58, .16)); }
 
 /* For grown-ups */
@@ -120,38 +105,26 @@ p { margin: 0; }
 .privacy b { color: var(--ink); }
 
 /* A school's own page */
-.school-hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 30vw, 340px); gap: 56px; align-items: start; padding-top: 28px; padding-bottom: 80px; }
-.school-hero h1 { font-stretch: 116%; font-weight: 850; font-size: clamp(2.5rem, 5.6vw, 4.4rem); line-height: .98; letter-spacing: -.015em; margin: 14px 0 14px; }
-.page-flag { position: relative; padding-left: 22px; width: 104px; }
-.page-flag .rope { position: absolute; left: 0; top: -60px; bottom: -6px; width: 5px; }
-.page-flag .flag { width: 82px; height: auto; }
+.school-hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 30vw, 340px); gap: 56px; align-items: start; padding-top: 36px; padding-bottom: 80px; }
+.school-hero h1 { font-stretch: 116%; font-weight: 850; font-size: clamp(2.5rem, 5.6vw, 4.4rem); line-height: .98; letter-spacing: -.015em; margin: 0 0 14px; }
 .school-hero .lede { margin: 18px 0 28px; }
 .plan-title { font-family: var(--display); font-stretch: 108%; font-weight: 800; font-size: 1.4rem; margin-bottom: 12px; }
 .plan { margin: 0 0 32px; padding: 0; list-style: none; counter-reset: plan; columns: 2 16em; column-gap: 32px; }
 .plan li { counter-increment: plan; break-inside: avoid; padding: 6px 0 6px 40px; position: relative; }
 .plan li::before { content: counter(plan); position: absolute; left: 0; top: 6px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .9rem; box-shadow: inset 0 0 0 1.5px var(--line); color: var(--ink-2); }
-.school-hero .emblem { width: 100%; height: auto; }
 
-/* Narrow screens */
+/* Narrow screens: the animal sits beside the name, the words run full width beneath */
 @media (max-width: 760px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 44px; padding-top: 8px; padding-bottom: 56px; }
-  .hoist { min-height: 0; padding-top: 0; }
-  .hoist .rope { left: -24px; right: -24px; top: 0; bottom: auto; width: auto; height: 5px; }
-  .hoist-window { position: static; overflow: visible; }
-  .hoist-flags { display: flex; gap: 12px; padding: 3px 0 0 12px; animation: none; }
-  .hoist-flags .flag { width: 96px; }
-  .hoist figcaption { position: static; margin-top: 14px; max-width: 30em; }
-  .school { grid-template-columns: 64px minmax(0, 1fr); gap: 12px 14px; }
-  .school-flag { --fw: 48px; padding-left: 13px; }
-  .school-flag::before, .school-flag::after { left: 5px; width: 11px; }
-  .halyard::before { left: 8px; }
+  .hero { padding-top: 16px; padding-bottom: 48px; }
+  .school-list { gap: 44px; }
+  .school { grid-template-columns: 84px minmax(0, 1fr); column-gap: 16px; row-gap: 16px; align-items: center; }
+  .school-art { grid-row: 1; }
+  .school-head { grid-row: 1; padding-top: 0; }
+  .school-body { grid-column: 1 / -1; }
   .school h3 { font-size: 1.45rem; font-stretch: 100%; }
-  .school-art { grid-column: 2; grid-row: 1; width: 104px; }
-  .school-body { grid-column: 2; }
-  .school-flag { grid-row: 1 / span 2; }
   .grownups { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 48px; padding-bottom: 56px; }
-  .school-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-bottom: 56px; }
-  .school-hero .art { order: -1; width: 128px; justify-self: end; margin-bottom: -76px; }
+  .school-hero { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 16px; padding-bottom: 56px; }
+  .school-hero .art { order: -1; width: 112px; }
 }
 @media (max-width: 430px) {
   .brand { font-size: 1.08rem; font-stretch: 104%; gap: 10px; }
@@ -166,33 +139,20 @@ p { margin: 0; }
 <header class="wrap top"><a class="brand" href="/" aria-label="Bravo Zulu Academy home"><svg class="bz-mark" viewBox="0 0 34 52" aria-hidden="true" focusable="false"><line x1="2" y1="0" x2="2" y2="52" stroke="currentColor" stroke-width="2"/><g transform="translate(3 3) scale(.5)"><polygon points="0,0 60,0 46,20 60,40 0,40" fill="#D7262E" stroke="#10213A" stroke-opacity=".18" stroke-width="1" vector-effect="non-scaling-stroke"/></g><g transform="translate(3 27) scale(.5)"><polygon points="0,0 60,0 30,20" fill="#FFC915"/><polygon points="60,0 60,40 30,20" fill="#1D4FA0"/><polygon points="60,40 0,40 30,20" fill="#D7262E"/><polygon points="0,40 0,0 30,20" fill="#000000"/><rect width="60" height="40" fill="none" stroke="#10213A" stroke-opacity=".18" stroke-width="1" vector-effect="non-scaling-stroke"/></g></svg><span>Bravo Zulu Academy</span></a><a class="top-link" href="/kea/">Sign in</a></header>
 <main id="main">
 <section class="wrap hero" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <h1 id="hero-title">Adventure schools for young explorers</h1>
-    <p class="lede">Short lessons, hands-on activities and check rides that teach kids the real skills behind flying, sailing and exploring Aotearoa. Every lesson they pass earns a badge and a line in their logbook.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="/kea/">Start Kea Flight School</a>
-      <a class="btn btn-plain" href="#schools">See the schools</a>
-    </div>
+  <h1 id="hero-title">Adventure schools for young explorers</h1>
+  <p class="lede">Short lessons, hands-on activities and check rides that teach kids the real skills behind flying, sailing and exploring Aotearoa. Every lesson they pass earns a badge and a line in their logbook.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="/kea/">Start Kea Flight School</a>
+    <a class="btn btn-plain" href="#schools">See the schools</a>
   </div>
-  <figure class="hoist">
-    <div class="rope" aria-hidden="true"></div>
-    <div class="hoist-window"><div class="hoist-flags"><svg class="flag" viewBox="0 0 60 40" role="img" aria-label="Signal flag Bravo (B)"><polygon points="0,0 60,0 46,20 60,40 0,40" fill="#D7262E" stroke="#10213A" stroke-opacity=".18" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><svg class="flag" viewBox="0 0 60 40" role="img" aria-label="Signal flag Zulu (Z)"><polygon points="0,0 60,0 30,20" fill="#FFC915"/><polygon points="60,0 60,40 30,20" fill="#1D4FA0"/><polygon points="60,40 0,40 30,20" fill="#D7262E"/><polygon points="0,40 0,0 30,20" fill="#000000"/><rect width="60" height="40" fill="none" stroke="#10213A" stroke-opacity=".18" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></div></div>
-    <figcaption>Bravo Zulu is the flag signal sailors and pilots fly to say “well done”.</figcaption>
-  </figure>
 </section>
 
 <section class="wrap schools" id="schools" aria-labelledby="schools-title">
   <h2 id="schools-title">Three schools, one family login</h2>
-  <p class="section-lede">Each school flies the signal flag of its first letter. Kea Flight School is open now; Orca and Tuatara are being built.</p>
-  <ul class="halyard">
+  <p class="section-lede">Kea Flight School is open now. Orca and Tuatara are being built.</p>
+  <ul class="school-list">
     <li class="school school-kea">
-      <div class="school-flag"><svg class="flag" viewBox="0 0 60 40" role="img" aria-label="Signal flag Kilo (K)"><rect width="30" height="40" fill="#FFC915"/><rect x="30" width="30" height="40" fill="#1D4FA0"/><rect width="60" height="40" fill="none" stroke="#10213A" stroke-opacity=".18" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></div>
-      <div class="school-body">
-        <div class="school-head"><h3>Kea Flight School</h3><span class="status status-open">Open now</span></div>
-        <p>Ground school for young pilots. Three flight plans of nine lessons take them from the parts of a plane to reading weather reports, planning a cross-country flight and talking to the tower. Every lesson has a briefing, a hands-on hangar activity and a check ride.</p>
-        <a class="btn btn-primary" href="/kea/">Open Kea Flight School</a>
-      </div>
-      <div class="school-art"><svg class="emblem" viewBox="0 0 100 100" role="img" aria-label="Kea, a mountain parrot, wearing a pilot's headset"><defs><clipPath id="ck"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#ck)"><circle cx="50" cy="50" r="50" fill="#FFC915"/><path d="M0 78 L22 56 L34 66 L52 44 L74 68 L86 58 L100 72 L100 100 L0 100 Z" fill="#F2D35C"/><path d="M44 51 L52 44 L60 53 L55 51 L51 55 L48 51 Z" fill="#FFFFFF" opacity=".85"/><g transform="translate(12 22) scale(1.22)"><path fill="#55662A" d="M9 64 C9 47 17 34 30 31 C45 28 55 39 56 53 L57 64 Z"/>
+      <div class="school-art"><svg class="emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><clipPath id="ck"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#ck)"><circle cx="50" cy="50" r="50" fill="#FFC915"/><path d="M0 78 L22 56 L34 66 L52 44 L74 68 L86 58 L100 72 L100 100 L0 100 Z" fill="#F2D35C"/><path d="M44 51 L52 44 L60 53 L55 51 L51 55 L48 51 Z" fill="#FFFFFF" opacity=".85"/><g transform="translate(12 22) scale(1.22)"><path fill="#55662A" d="M9 64 C9 47 17 34 30 31 C45 28 55 39 56 53 L57 64 Z"/>
   <path fill="#E8641B" d="M11 64 C13 55 18 48 25 46 C24 52 22 58 21 64 Z"/>
   <path fill="none" stroke="#3C4A18" stroke-width="1.6" stroke-linecap="round" d="M25 42 q4 3 8 0 M33 46 q4 3 8 0 M41 42 q4 3 8 0 M28 53 q4 3 8 0 M38 55 q4 3 8 0"/>
   <ellipse fill="#6E8030" cx="33" cy="25" rx="15" ry="14"/>
@@ -204,15 +164,14 @@ p { margin: 0; }
   <rect fill="#1E232B" x="16" y="18" width="8" height="12" rx="3.5"/>
   <path fill="none" stroke="#1E232B" stroke-width="1.8" stroke-linecap="round" d="M20 30 C20 36 25 39 30 39"/>
   <circle fill="#1E232B" cx="31" cy="39" r="2.2"/></g></g></svg></div>
+      <div class="school-head"><h3>Kea Flight School</h3><span class="status status-open">Open now</span></div>
+      <div class="school-body">
+        <p>Ground school for young pilots. Three flight plans of nine lessons take them from the parts of a plane to reading weather reports, planning a cross-country flight and talking to the tower. Every lesson has a briefing, a hands-on hangar activity and a check ride.</p>
+        <a class="btn btn-primary" href="/kea/">Open Kea Flight School</a>
+      </div>
     </li>
     <li class="school school-orca">
-      <div class="school-flag"><svg class="flag" viewBox="0 0 60 40" role="img" aria-label="Signal flag Oscar (O)"><polygon points="0,0 60,40 0,40" fill="#FFC915"/><polygon points="0,0 60,0 60,40" fill="#D7262E"/><rect width="60" height="40" fill="none" stroke="#10213A" stroke-opacity=".18" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></div>
-      <div class="school-body">
-        <div class="school-head"><h3>Orca Sailing School</h3><span class="status status-soon">Coming soon</span></div>
-        <p>Boats, knots, wind and tides. Young sailors learn how a boat works, how to read the water and how to stay safe on it.</p>
-        <a class="btn btn-plain" href="/orca/">See what’s planned</a>
-      </div>
-      <div class="school-art"><svg class="emblem" viewBox="0 0 100 100" role="img" aria-label="Orca leaping over a wave"><defs><clipPath id="co"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#co)"><circle cx="50" cy="50" r="50" fill="#2B6CB8"/><path d="M0 66 C10 60 20 60 30 66 S50 72 60 66 S80 60 90 66 S104 70 110 66 L110 100 L0 100 Z" fill="#1D4FA0"/><path d="M0 66 C10 60 20 60 30 66 S50 72 60 66 S80 60 90 66 S104 70 110 66" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".9"/><path d="M14 80 C20 77 26 77 32 80 M58 86 C64 83 70 83 76 86" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".55"/><circle cx="22" cy="60" r="2" fill="#FFFFFF" opacity=".8"/><circle cx="28" cy="55" r="1.4" fill="#FFFFFF" opacity=".7"/><g transform="translate(2 8) rotate(-8 50 40)">
+      <div class="school-art"><svg class="emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><clipPath id="co"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#co)"><circle cx="50" cy="50" r="50" fill="#2B6CB8"/><path d="M0 66 C10 60 20 60 30 66 S50 72 60 66 S80 60 90 66 S104 70 110 66 L110 100 L0 100 Z" fill="#1D4FA0"/><path d="M0 66 C10 60 20 60 30 66 S50 72 60 66 S80 60 90 66 S104 70 110 66" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".9"/><path d="M14 80 C20 77 26 77 32 80 M58 86 C64 83 70 83 76 86" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".55"/><circle cx="22" cy="60" r="2" fill="#FFFFFF" opacity=".8"/><circle cx="28" cy="55" r="1.4" fill="#FFFFFF" opacity=".7"/><g transform="translate(2 8) rotate(-8 50 40)">
   <path fill="#11161D" d="M21 42 C30 31 47 25 64 25 C78 25 90 30 96 38 C98 41 97 44 94 46 C86 51 72 54 58 54 C44 54 32 50 21 46 Z"/>
   <path fill="#11161D" d="M23 44 C17 40 11 37 5 36 C9 41 11 44 12 46 C10 49 8 53 6 58 C12 55 18 51 24 47 Z"/>
   <path fill="#11161D" d="M54 27 C55 18 58 10 63 5 C64 13 67 20 72 26 Z"/>
@@ -222,15 +181,14 @@ p { margin: 0; }
   <path fill="#C9D3DA" d="M52 28 C60 26 68 27 74 29 C68 31 59 32 52 31 Z"/>
   <ellipse fill="#FFFFFF" cx="82" cy="33" rx="7" ry="3.1" transform="rotate(-14 82 33)"/>
   <circle fill="#FFFFFF" cx="89.5" cy="37.5" r="2.3"/><circle fill="#11161D" cx="90" cy="37.6" r="1.2"/></g></g></svg></div>
+      <div class="school-head"><h3>Orca Sailing School</h3><span class="status status-soon">Coming soon</span></div>
+      <div class="school-body">
+        <p>Boats, knots, wind and tides. Young sailors learn how a boat works, how to read the water and how to stay safe on it.</p>
+        <a class="btn btn-plain" href="/orca/">See what’s planned</a>
+      </div>
     </li>
     <li class="school school-tuatara">
-      <div class="school-flag"><svg class="flag" viewBox="0 0 60 40" role="img" aria-label="Signal flag Tango (T)"><rect width="20" height="40" fill="#D7262E"/><rect x="20" width="20" height="40" fill="#FFFFFF"/><rect x="40" width="20" height="40" fill="#1D4FA0"/><rect width="60" height="40" fill="none" stroke="#10213A" stroke-opacity=".18" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></div>
-      <div class="school-body">
-        <div class="school-head"><h3>Tuatara Adventure School</h3><span class="status status-soon">Coming soon</span></div>
-        <p>Maps, compass and bush skills. Young explorers learn to plan a trip, read the land and the weather, and look after themselves in the outdoors.</p>
-        <a class="btn btn-plain" href="/tuatara/">See what’s planned</a>
-      </div>
-      <div class="school-art"><svg class="emblem" viewBox="0 0 100 100" role="img" aria-label="Tuatara on a rock"><defs><clipPath id="ct"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#ct)"><circle cx="50" cy="50" r="50" fill="#9FC28A"/><path d="M0 30 C14 22 26 26 36 20 C48 13 62 18 74 12 C86 6 96 10 100 8 L100 0 L0 0 Z" fill="#B8D3A5"/><path d="M8 72 C14 58 30 60 44 62 C58 60 76 58 92 62 C100 64 104 70 104 76 L104 100 L-4 100 Z" fill="#7D8A86"/><path d="M18 66 C30 63 40 64 50 65" fill="none" stroke="#A7B1AD" stroke-width="2" stroke-linecap="round"/><g transform="translate(-12 8) scale(0.9)">
+      <div class="school-art"><svg class="emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><clipPath id="ct"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#ct)"><circle cx="50" cy="50" r="50" fill="#9FC28A"/><path d="M0 30 C14 22 26 26 36 20 C48 13 62 18 74 12 C86 6 96 10 100 8 L100 0 L0 0 Z" fill="#B8D3A5"/><path d="M8 72 C14 58 30 60 44 62 C58 60 76 58 92 62 C100 64 104 70 104 76 L104 100 L-4 100 Z" fill="#7D8A86"/><path d="M18 66 C30 63 40 64 50 65" fill="none" stroke="#A7B1AD" stroke-width="2" stroke-linecap="round"/><g transform="translate(-12 8) scale(0.9)">
   <path fill="#3F4F22" d="M46 50 C45 56 43 60 39 63 L44 63 C47 60 50 56 51 51 Z"/>
   <path fill="#3F4F22" d="M82 47 C84 53 84 58 82 62 L86 62 C88 58 88 53 86 48 Z"/>
   <path fill="#5E7330" d="M33 46 C23 46 13 50 5 58 C10 58 14 56 19 54 C25 52 29 51 34 51 Z"/>
@@ -245,6 +203,11 @@ p { margin: 0; }
   <circle fill="#F1B83A" cx="104" cy="36" r="3.8"/><ellipse fill="#11161D" cx="104.2" cy="36" rx="1.1" ry="2.9"/>
   <circle fill="#FFFFFF" cx="102.8" cy="34.4" r=".9"/>
   <path d="M105 44 C108 45 111 44.2 113 41.5" fill="none" stroke="#2E3A18" stroke-width="1.3" stroke-linecap="round"/></g></g></svg></div>
+      <div class="school-head"><h3>Tuatara Adventure School</h3><span class="status status-soon">Coming soon</span></div>
+      <div class="school-body">
+        <p>Maps, compass and bush skills. Young explorers learn to plan a trip, read the land and the weather, and look after themselves in the outdoors.</p>
+        <a class="btn btn-plain" href="/tuatara/">See what’s planned</a>
+      </div>
     </li>
   </ul>
 </section>
@@ -264,6 +227,6 @@ p { margin: 0; }
   </div>
 </section>
 </main>
-<footer class="band"><div class="wrap foot"><div class="foot-row"><p>Bravo Zulu Academy. Made in Aotearoa New Zealand.</p><p><a href="/kea/">Kea Flight School</a></p></div><details class="privacy"><summary>What Bravo Zulu keeps</summary><p><b>What:</b> the family login’s email address, and for each child their first name, lessons done, badges, stars and logbook entries (dates and scores).</p><p><b>Why:</b> to save progress and let it follow each child to any device the family signs in on. There are no ads and no analytics, and nothing is shared or sold.</p><p><b>Where:</b> Google Firebase, Google’s cloud database service. Only your family login can open your children’s progress in the schools. The people who run Bravo Zulu can see the database in Firebase in order to look after it.</p><p><b>Deleting:</b> a grown-up can delete the family’s logbook and login at any time in Pilots and settings, under Grown-ups only.</p></details></div></footer>
+<footer class="band"><div class="wrap foot"><div class="foot-row"><p>Bravo Zulu is the signal sailors and pilots use to say “well done”. Made in Aotearoa New Zealand.</p><p><a href="/kea/">Kea Flight School</a></p></div><details class="privacy"><summary>What Bravo Zulu keeps</summary><p><b>What:</b> the family login’s email address, and for each child their first name, lessons done, badges, stars and logbook entries (dates and scores).</p><p><b>Why:</b> to save progress and let it follow each child to any device the family signs in on. There are no ads and no analytics, and nothing is shared or sold.</p><p><b>Where:</b> Google Firebase, Google’s cloud database service. Only your family login can open your children’s progress in the schools. The people who run Bravo Zulu can see the database in Firebase in order to look after it.</p><p><b>Deleting:</b> a grown-up can delete the family’s logbook and login at any time in Pilots and settings, under Grown-ups only.</p></details></div></footer>
 </body>
 </html>
